@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery Platform</title>
+  <!-- React 18 & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      const [email, setEmail] = React.useState('');
+      const [password, setPassword] = React.useState('');
+      const [message, setMessage] = React.useState('');
+
+      const handleLogin = async (e) => {
+        e.preventDefault();
+        try {
+          const { data } = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+          localStorage.setItem('userInfo', JSON.stringify(data));
+          setMessage('Login successful! Welcome ' + data.name);
+        } catch (err) {
+          setMessage(err.response?.data?.message || 'Login failed');
+        }
+      };
+
+      return (
+        <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-lg shadow-md">
+          <h1 className="text-2xl font-bold text-center text-red-500 mb-6">🍕 Food Delivery App</h1>
+          {message && <div className="mb-4 p-3 bg-blue-100 text-blue-700 rounded text-center">{message}</div>}
+          
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-gray-700">Email Address</label>
+              <input 
+                type="email" 
+                value={email} 
+                onChange={(e) => setEmail(e.target.value)} 
+                required 
+                className="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-red-400"
+              />
+            </div>
+            <div>
+              <label className="block text-gray-700">Password</label>
+              <input 
+                type="password" 
+                value={password} 
+                onChange={(e) => setPassword(e.target.value)} 
+                required 
+                className="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-red-400"
+              />
+            </div>
+            <button 
+              type="submit" 
+              className="w-full py-2 bg-red-500 text-white font-semibold rounded hover:bg-red-600 transition duration-200"
+            >
+              Login
+            </button>
+          </form>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
