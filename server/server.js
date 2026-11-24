@@ -12,8 +12,31 @@ const app = express();
 
 // Security & Utility Middleware
 app.use(express.json());
-app.use(cors());
-app.use(helmet());
+app.use(cors({
+  origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((value) => value.trim()) : true,
+  credentials: true,
+}));
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: [
+          "'self'",
+          "'unsafe-inline'",    // needed for type="text/babel" inline script
+          "'unsafe-eval'",      // needed for Babel transpiler at runtime
+          "https://unpkg.com",
+          "https://cdn.jsdelivr.net",
+          "https://cdn.tailwindcss.com",
+        ],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com"],
+        imgSrc:   ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "http://localhost:5000"],
+        fontSrc:  ["'self'", "https:", "data:"],
+      },
+    },
+  })
+);
 
 // Database Connection Function
 const connectDB = async () => {
@@ -22,7 +45,6 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`Error: ${error.message}`);
-    process.exit(1);
   }
 };
 
@@ -50,6 +72,9 @@ app.use('/api/restaurants', restaurantRoutes);
 
 const orderRoutes = require('./routes/orderRoutes');
 app.use('/api/orders', orderRoutes);
+
+const adminRoutes = require('./routes/adminRoutes');
+app.use('/api/admin', adminRoutes);
 
 // Define Port & Start Server
 const PORT = process.env.PORT || 5000;

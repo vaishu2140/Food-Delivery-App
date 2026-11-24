@@ -33,6 +33,10 @@ const orderSchema = new mongoose.Schema({
     type: Number, 
     required: true 
   },
+  subtotal: { type: Number, default: 0 },
+  deliveryCharge: { type: Number, default: 0 },
+  tax: { type: Number, default: 0 },
+  idempotencyKey: { type: String, unique: true, sparse: true },
   deliveryAddress: { 
     type: String, 
     required: true 
@@ -43,13 +47,18 @@ const orderSchema = new mongoose.Schema({
   },
   orderStatus: { 
     type: String, 
-    enum: ['Placed', 'Accepted', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'], 
+    enum: ['Placed', 'Confirmed', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'],
     default: 'Placed' 
   },
   paymentStatus: { 
     type: String, 
     enum: ['Pending', 'Completed', 'Failed'], 
     default: 'Pending' 
+  },
+  paymentMethod: {
+    type: String,
+    enum: ['COD', 'ONLINE'],
+    default: 'COD'
   }
 }, { 
   timestamps: true 

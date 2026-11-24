@@ -22,6 +22,18 @@ const userSchema = new mongoose.Schema({
   },
   phone: { 
     type: String 
+  },
+  passwordResetCode: {
+    type: String,
+    select: false
+  },
+  passwordResetExpires: {
+    type: Date,
+    select: false
+  },
+  isActive: {
+    type: Boolean,
+    default: true
   }
 }, { 
   timestamps: true 

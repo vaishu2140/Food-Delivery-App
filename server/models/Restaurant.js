@@ -17,6 +17,11 @@ const restaurantSchema = new mongoose.Schema({
     type: String, 
     required: true 
   },
+  imageUrl: { type: String, default: '' },
+  rating: { type: Number, default: 4.2, min: 0, max: 5 },
+  deliveryTime: { type: String, default: '30-40 min' },
+  priceRange: { type: String, default: 'Rs. 200 for two' },
+  offer: { type: String, default: '' },
   location: {
     type: { 
       type: String, 
