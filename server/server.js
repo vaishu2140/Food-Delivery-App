@@ -9,6 +9,7 @@ const path = require('path');
 dotenv.config();
 
 const app = express();
+const apiOrigin = process.env.API_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5000';
 
 // Security & Utility Middleware
 app.use(express.json());
@@ -31,7 +32,7 @@ app.use(
         ],
         styleSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com"],
         imgSrc:   ["'self'", "data:", "https:"],
-        connectSrc: ["'self'", "http://localhost:5000"],
+        connectSrc: ["'self'", apiOrigin],
         fontSrc:  ["'self'", "https:", "data:"],
       },
     },

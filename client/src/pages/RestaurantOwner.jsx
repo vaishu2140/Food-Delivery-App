@@ -149,7 +149,7 @@ export default function RestaurantOwner() {
 
   if (!restaurant) {
     return (
-      <div style={{ maxWidth: '500px', margin: '40px auto', padding: '20px' }}>
+      <div className="owner-page" style={{ maxWidth: '500px', margin: '40px auto', padding: '20px' }}>
         <h2>Add Your Restaurant</h2>
         {error && <p style={{ color: 'red' }}>{error}</p>}
         <form onSubmit={createRestaurant} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -166,7 +166,7 @@ export default function RestaurantOwner() {
   }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', padding: '20px' }}>
+    <div className="owner-page" style={{ maxWidth: '600px', margin: '40px auto', padding: '20px' }}>
       <h2>{restaurant.name}</h2>
       <button type="button" onClick={editRestaurant}>Edit Restaurant</button>
       {message && <p style={{ color: 'green' }}>{message}</p>}

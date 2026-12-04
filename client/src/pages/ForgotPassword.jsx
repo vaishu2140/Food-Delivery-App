@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../services/api';
+import PasswordInput from '../components/PasswordInput';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -24,7 +25,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
+    <div className="auth-page" style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
       <h2>Reset Password</h2>
       {message && <p style={{ color: 'green' }}>{message}</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
@@ -59,7 +60,7 @@ function ResetForm({ email, phone, code, password, setCode, setPassword, setMess
   return (
     <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
       <input value={code} onChange={(event) => setCode(event.target.value)} placeholder="6-digit reset code" required style={{ padding: '10px' }} />
-      <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="New password" required style={{ padding: '10px' }} />
+      <PasswordInput value={password} onChange={(event) => setPassword(event.target.value)} placeholder="New password" required />
       <button type="submit" style={{ padding: '10px' }}>Reset password</button>
     </form>
   );
